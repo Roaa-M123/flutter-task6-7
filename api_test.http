@@ -1,0 +1,5 @@
+@base = https://kitsu.io/api/edge
+
+### Upcoming Anime
+GET {{base}}/anime?filter[status]=upcoming&fields[anime]=slug,description,averageRating,posterImage
+Accept: application/vnd.api+json
