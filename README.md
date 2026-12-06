@@ -62,9 +62,40 @@ Not very well. Every screen would need to handle updates and reload its data sep
 
 This would make the application harder to maintain and increase code duplication. A centralized state-management solution would be more suitable for a larger application.
 
-
-
 <img width="697" height="572" alt="Screenshot 2026-11-30 011139" src="https://github.com/user-attachments/assets/7a2c3a50-775d-4c4c-ac7e-ba04a9f87cac" />    <img width="711" height="562" alt="Screenshot 2026-11-30 011152" src="https://github.com/user-attachments/assets/6b9434f9-0cba-483d-9a26-7abe61ae4863" />
 
+### 6.The release build
 
- 
+**What was missing?**
+
+The `INTERNET` permission was missing from the main Android manifest file (`android/app/src/main/AndroidManifest.xml`).
+
+The following permission was added:
+
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
+**Why did the debug build work without it?**
+
+The application worked in Debug mode because the INTERNET permission was available through the merged Android manifest, even though it was not explicitly declared in the main AndroidManifest.xml file.
+
+However, the Release build did not have the required permission available, which prevented the application from making API requests.
+
+Adding the INTERNET permission explicitly to the main AndroidManifest.xml ensured that it was included in the final Release APK.
+
+**How was it fixed?**
+
+I added the INTERNET permission to the main Android manifest file, rebuilt the application in Release mode, and installed it again. After adding the permission, the application was able to connect to the API successfully.
+
+## before add permission although existing internet
+<img width="557" height="1027" alt="Screenshot 2026-12-06 060607" src="https://github.com/user-attachments/assets/3045aeb9-586a-4c7f-bcae-eb71abfadf62" />
+
+## after add permission in file (`android/app/src/main/AndroidManifest.xml`).
+
+<img width="1543" height="393" alt="Screenshot 2026-12-06 062132" src="https://github.com/user-attachments/assets/d8a1022d-a7a4-4fd7-916c-bbf6cd7d2308" />
+
+<img width="1112" height="295" alt="Screenshot 2026-12-06 060732" src="https://github.com/user-attachments/assets/6bcf9a34-440c-4e5c-8f54-d368c83fca70" />
+
+<img width="597" height="942" alt="Screenshot 2026-12-06 060813" src="https://github.com/user-attachments/assets/858d9b30-1580-4dd0-a9cc-3d41d1495b2f" />
+
